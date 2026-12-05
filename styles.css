@@ -687,3 +687,14 @@ h3 { font-size: 1.2rem; line-height: 1.5; color: var(--color-heading); }
 .service-logo{width:min(960px, calc(100vw - 32px));max-width:none;position:relative;left:50%;transform:translateX(-50%)}
 .service-logo img{width:100%;height:auto}
 .service-logo p{font-size:1.5em}
+
+/* 2026-12-05 料金の目安(最初の画面)・月2万円の説明・よくいただくご質問 */
+.intro-price { margin-top: 14px; font-size: 1rem; line-height: 1.8; color: var(--color-text); }
+.includes-lead { margin: 4px 0 14px; font-size: 1.02rem; line-height: 1.8; color: var(--color-text); }
+.faq-list { display: grid; gap: 10px; margin-top: 18px; text-align: left; }
+.faq-list details { border: 1px solid #E6E1D8; border-radius: 12px; background: var(--color-bg); padding: 0; }
+.faq-list summary { cursor: pointer; list-style: none; padding: 14px 44px 14px 18px; font-weight: 700; font-size: 1.05rem; line-height: 1.6; color: var(--color-heading); position: relative; }
+.faq-list summary::-webkit-details-marker { display: none; }
+.faq-list summary::after { content: "＋"; position: absolute; right: 16px; top: 50%; transform: translateY(-50%); color: var(--color-red); font-weight: 700; }
+.faq-list details[open] summary::after { content: "−"; }
+.faq-list details p { margin: 0; padding: 0 18px 16px; font-size: 1rem; line-height: 1.85; color: var(--color-text); }
