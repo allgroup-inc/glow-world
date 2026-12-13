@@ -715,3 +715,10 @@ h3 { font-size: 1.2rem; line-height: 1.5; color: var(--color-heading); }
 .td-chart figcaption { font-size: .9rem; color: var(--color-muted); margin-top: 6px; }
 .tedomo .sim-result { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (max-width: 560px) { .tedomo .sim-result { grid-template-columns: 1fr; } }
+.td-slider { grid-template-columns: 1fr auto; align-items: center; }
+.td-slider > label { font-weight: 500; }
+.td-num { display: flex; align-items: center; gap: 6px; }
+.td-num input { width: 6.5em; font: inherit; font-size: 1.1rem; padding: 8px 10px; border: 1px solid var(--color-border); border-radius: 8px; }
+.td-slider input[type="range"], .td-reset { grid-column: 1 / -1; }
+.td-reset { justify-self: start; font: inherit; font-size: .95rem; padding: 6px 14px; border-radius: 20px; border: 1px solid var(--color-border); background: var(--color-surface); color: var(--color-text); cursor: pointer; }
+.td-warn { margin: 0; padding: 10px 14px; border-radius: 8px; background: #FBEFEA; color: var(--color-red-deep); font-weight: 700; }
