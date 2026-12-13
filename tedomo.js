@@ -4,7 +4,8 @@
   if (!$('tedomo')) return;
   const yen = (v) => Math.round(v).toLocaleString('ja-JP');
   // 未入力・数字でない・マイナスは null(計算しない)。0 はそのまま 0 として扱う
-  const val = (id) => { const t = String($(id).value).trim(); if (t === '') return null; const v = Number(t); return Number.isFinite(v) && v >= 0 ? v : null; };
+  // 上限: 金額は1,000万円まで、販売数は10万個まで(それより大きいと入力のまちがいとみなす)。販売数は整数だけ
+  const val = (id, max, int) => { const t = String($(id).value).trim(); if (t === '') return null; const v = Number(t); if (!Number.isFinite(v) || v < 0 || v > max) return null; if (int && !Number.isInteger(v)) return null; return v; };
   const feeOf = (n) => (n <= 0 ? 0 : [0, 20000, 35000, 50000, 60000, 70000][Math.min(n, 5)] + Math.max(0, n - 5) * 14000);
   const NS = 'http://www.w3.org/2000/svg';
   const el = (tag, attrs, text) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; };
@@ -31,19 +32,19 @@
       const be = fee / (pages * net);
       if (be <= xmax) {
         svg.appendChild(el('circle', { cx: X(be), cy: Y(0), r: 7, fill: 'var(--color-navy)' }));
-        svg.appendChild(el('text', { x: be > xmax * 0.5 ? X(be) - 10 : X(be) + 10, y: Y(0) + 22, 'font-size': 14, 'font-weight': 700, 'text-anchor': be > xmax * 0.5 ? 'end' : 'start', fill: 'var(--color-navy)' }, (pages > 1 ? '1ページあたり約' + Math.ceil(be) + '個(' + pages + 'ページ合計' + Math.ceil(fee / net) + '個)' : Math.ceil(be) + '個') + 'で元が取れる'));
+        svg.appendChild(el('text', { x: be > xmax * 0.5 ? X(be) - 10 : X(be) + 10, y: Y(0) + 22, 'font-size': 14, 'font-weight': 700, 'text-anchor': be > xmax * 0.5 ? 'end' : 'start', fill: 'var(--color-navy)' }, (pages > 1 ? '1ページ約' + Math.ceil(be) + '個(合計' + Math.ceil(fee / net) + '個)' : Math.ceil(be) + '個') + 'で元が取れる'));
       }
       svg.appendChild(el('circle', { cx: X(units), cy: Y(pages * net * units - fee), r: 6, fill: '#fff', stroke: 'var(--color-red)', 'stroke-width': 3 }));
     }
   }
   function update() {
-    const price = val('td-price'), cost = val('td-cost'), ship = val('td-ship'), unitsV = val('td-units-num');
+    const price = val('td-price', 1e7), cost = val('td-cost', 1e7), ship = val('td-ship', 1e7), unitsV = val('td-units-num', 1e5, true);
     const pages = Number($('td-pages').value) || 1;
     const missing = [price, cost, ship, unitsV].some((v) => v === null);
     $('td-need').hidden = !missing;
     $('td-out').hidden = missing;
     if (missing) return;
-    const units = Math.floor(unitsV);
+    const units = unitsV;
     const net = price * 0.8 - cost - ship, fee = feeOf(pages);
     $('td-net').textContent = yen(net);
     $('td-fee').textContent = yen(fee);
@@ -61,7 +62,8 @@
   const DEF = { 'td-price': 4125, 'td-cost': 2000, 'td-ship': 300, 'td-pages': '1', 'td-units': 20, 'td-units-num': 20 };
   ['td-price', 'td-cost', 'td-ship', 'td-pages'].forEach((id) => $(id).addEventListener('input', update));
   $('td-units').addEventListener('input', () => { $('td-units-num').value = $('td-units').value; update(); });
-  $('td-units-num').addEventListener('input', () => { const v = val('td-units-num'); if (v !== null) $('td-units').value = Math.min(100, Math.floor(v)); update(); });
-  $('td-reset').addEventListener('click', () => { for (const k in DEF) $(k).value = DEF[k]; update(); });
+  // つまみは0〜100個が基本。数字の欄に100個より多く入れたときは、つまみの右はしもその数まで広げる
+  $('td-units-num').addEventListener('input', () => { const v = val('td-units-num', 1e5, true); if (v !== null) { $('td-units').max = Math.max(100, v); $('td-units').value = v; } update(); });
+  $('td-reset').addEventListener('click', () => { $('td-units').max = 100; for (const k in DEF) $(k).value = DEF[k]; update(); });
   update();
 })();

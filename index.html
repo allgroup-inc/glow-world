@@ -310,7 +310,7 @@
                         <label for="td-pages">ページ(商品)の数<span><select id="td-pages"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select> ページ</span></label>
                     </div>
                     <div class="td-slider"><label for="td-units-num"><span class="nw">1ページあたり、</span><span class="nw">月に売れる数</span></label><span class="td-num"><input id="td-units-num" type="number" inputmode="numeric" min="0" max="1000" step="1" value="20"> 個</span><input id="td-units" type="range" min="0" max="100" step="1" value="20" aria-label="1ページあたり、月に売れる数(つまみ)"><button type="button" id="td-reset" class="td-reset">はじめの数字に戻す</button></div>
-                    <p id="td-need" class="td-warn" hidden>卸値・原価・送料・月に売れる数に、0以上の数字を入れてください(0円のときは「0」と入れてください)。</p>
+                    <p id="td-need" class="td-warn" hidden>卸値・原価・送料・月に売れる数に、0以上の数字を入れてください(0円のときは「0」。販売数は整数で、10万個まで)。</p>
                     <div id="td-out">
                     <div class="sim-result" aria-live="polite">
                         <div><p class="sim-label">1個売れたときに残る金額<br><small>卸値×80%−原価−送料</small></p><p class="sim-value"><span id="td-net">1,000</span>円</p></div>
@@ -321,7 +321,7 @@
                     <p id="td-warn" class="td-warn" hidden>卸値の80%が、原価と送料の合計より小さいため、売れても基本料の元が取れません。卸値か原価・送料を見直してください。</p>
                     <figure class="td-chart" id="td-chartwrap"><svg id="td-svg" viewBox="0 0 640 300" role="img" aria-labelledby="td-chart-cap"></svg><figcaption id="td-chart-cap">1ページあたりの月の販売数(横)と、基本料を引いたあとの1か月の利益の目安(縦)。線が真ん中の線を越えたところ(●)が、元が取れる数です。</figcaption></figure>
                     </div>
-                    <p class="sim-note">税別の目安です。すべての商品で同じ卸値・原価・送料・販売数と仮定しています。手数料20%は売れたときだけかかります。税金・ほかの経費・為替・返品・証明書などの費用や、基本料の返金は計算に含みません。売上をお約束するものではありません。基本料が始まった月から6か月、すべての商品で1件も売れなければ、6か月分の基本料をお返しします。</p>
+                    <p class="sim-note">税別の目安です。すべての商品で同じ卸値・原価・送料・販売数と仮定しています。手数料20%は売れたときだけかかります。税金・ほかの経費・為替・返品・証明書などの費用や、基本料の返金は計算に含みません。売上をお約束するものではありません。基本料が始まった月から6か月、すべての商品で1件も売れなければ、6か月が過ぎてから30日以内のお申し出で、6か月分の基本料をお返しします。1円未満の端数や、お支払いの細かい条件は取引条件通知書のとおりです。つまみは0〜100個が目安です(数字の欄なら、100個より多くも入れられます)。</p>
                 </div>
 
                 <p class="compare"><span class="nw">展示会1回分</span><span class="nw">（約300万円の目安）で、</span><strong class="nw">1商品の海外営業を約12年間</strong><span class="nw">任せられます。</span></p>
@@ -387,6 +387,6 @@
     </footer>
 
     <script src="scripts.js?v=20261104" defer></script>
-    <script src="tedomo.js?v=20261213c" defer></script>
+    <script src="tedomo.js?v=20261213d" defer></script>
 </body>
 </html>
