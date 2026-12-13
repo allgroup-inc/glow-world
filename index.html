@@ -15,7 +15,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700;800&family=BIZ+UDPGothic:wght@400;700&display=swap">
-    <link rel="stylesheet" href="styles.css?v=20261213b">
+    <link rel="stylesheet" href="styles.css?v=20261213c">
 </head>
 <body>
     <section id="section-1" class="hero">
@@ -284,7 +284,8 @@
                 <p class="price-point"><span class="nw">世界での販売価格は、あなたが決めます。</span><span class="nw">手数料と送料を見込んで値段をつければ、</span><br><span class="nw">売れたときに損をしません。</span></p>
 
                 <div class="sim" id="simulator">
-                    <h3>値付けシミュレーター</h3>
+                    <p class="td-step">ステップ1</p>
+                    <h3>値付けシミュレーター(販売価格を決める)</h3>
                     <p class="sim-help">数字を入れると、世界での販売価格の目安が出ます。</p>
                     <div class="sim-inputs">
                         <label for="sim-cost">1個あたりの原価<span><input id="sim-cost" type="number" inputmode="numeric" min="0" step="10" value="2000"> 円</span></label>
@@ -299,8 +300,9 @@
                 </div>
 
                 <div class="sim tedomo" id="tedomo">
-                    <h3><span class="nw">元が取れる目安と、</span><span class="nw">たくさん売れたときの利益の目安</span></h3>
-                    <p class="sim-help"><span class="nw">卸値・原価・送料と、ページ(商品)の数を入れると、</span><span class="nw">基本料の元が取れる数と、売れたときの利益の目安が出ます。</span></p>
+                    <p class="td-step">ステップ2</p>
+                    <h3><span class="nw">何個で元が取れるか ― 元が取れる目安と、</span><span class="nw">たくさん売れたときの利益の目安</span></h3>
+                    <p class="sim-help"><span class="nw">ステップ1で決めた販売価格(卸値)と、原価・送料・ページ(商品)の数を入れると、</span><span class="nw">基本料の元が取れる数と、売れたときの利益の目安が出ます。</span><span class="nw">売り場では1商品を1ページとして載せます(国・地域ごとにページを分けると、ページごとに1商品と数えます)。</span></p>
                     <div class="sim-inputs">
                         <label for="td-price">1個の卸値(販売価格・税別)<span><input id="td-price" type="number" inputmode="numeric" min="0" step="10" value="4125"> 円</span></label>
                         <label for="td-cost">1個の原価<span><input id="td-cost" type="number" inputmode="numeric" min="0" step="10" value="2000"> 円</span></label>
@@ -308,6 +310,8 @@
                         <label for="td-pages">ページ(商品)の数<span><select id="td-pages"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select> ページ</span></label>
                     </div>
                     <div class="td-slider"><label for="td-units-num"><span class="nw">1ページあたり、</span><span class="nw">月に売れる数</span></label><span class="td-num"><input id="td-units-num" type="number" inputmode="numeric" min="0" max="1000" step="1" value="20"> 個</span><input id="td-units" type="range" min="0" max="100" step="1" value="20" aria-label="1ページあたり、月に売れる数(つまみ)"><button type="button" id="td-reset" class="td-reset">はじめの数字に戻す</button></div>
+                    <p id="td-need" class="td-warn" hidden>卸値・原価・送料・月に売れる数に、0以上の数字を入れてください(0円のときは「0」と入れてください)。</p>
+                    <div id="td-out">
                     <div class="sim-result" aria-live="polite">
                         <div><p class="sim-label">1個売れたときに残る金額<br><small>卸値×80%−原価−送料</small></p><p class="sim-value"><span id="td-net">1,000</span>円</p></div>
                         <div><p class="sim-label">毎月の基本料<br><small>ページの数で決まります</small></p><p class="sim-value"><span id="td-fee">20,000</span>円</p></div>
@@ -315,7 +319,8 @@
                         <div class="td-hand"><p class="sim-label">基本料を引いたあとの利益の目安<br><small>全商品の販売数 月<span id="td-total">20</span>個のとき</small></p><p class="sim-value"><span id="td-month">0</span>円<small>/月</small></p><p class="td-year">同じ数が12か月続いた場合 <span id="td-year">0</span>円</p></div>
                     </div>
                     <p id="td-warn" class="td-warn" hidden>卸値の80%が、原価と送料の合計より小さいため、売れても基本料の元が取れません。卸値か原価・送料を見直してください。</p>
-                    <figure class="td-chart"><svg id="td-svg" viewBox="0 0 640 300" role="img" aria-labelledby="td-chart-cap"></svg><figcaption id="td-chart-cap">1ページあたりの月の販売数(横)と、基本料を引いたあとの1か月の利益の目安(縦)。線が真ん中の線を越えたところ(●)が、元が取れる数です。</figcaption></figure>
+                    <figure class="td-chart" id="td-chartwrap"><svg id="td-svg" viewBox="0 0 640 300" role="img" aria-labelledby="td-chart-cap"></svg><figcaption id="td-chart-cap">1ページあたりの月の販売数(横)と、基本料を引いたあとの1か月の利益の目安(縦)。線が真ん中の線を越えたところ(●)が、元が取れる数です。</figcaption></figure>
+                    </div>
                     <p class="sim-note">税別の目安です。すべての商品で同じ卸値・原価・送料・販売数と仮定しています。手数料20%は売れたときだけかかります。税金・ほかの経費・為替・返品・証明書などの費用や、基本料の返金は計算に含みません。売上をお約束するものではありません。基本料が始まった月から6か月、すべての商品で1件も売れなければ、6か月分の基本料をお返しします。</p>
                 </div>
 
@@ -382,6 +387,6 @@
     </footer>
 
     <script src="scripts.js?v=20261104" defer></script>
-    <script src="tedomo.js?v=20261213b" defer></script>
+    <script src="tedomo.js?v=20261213c" defer></script>
 </body>
 </html>
