@@ -15,7 +15,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700;800&family=BIZ+UDPGothic:wght@400;700&display=swap">
-    <link rel="stylesheet" href="styles.css?v=20261124k">
+    <link rel="stylesheet" href="styles.css?v=20261213a">
 </head>
 <body>
     <section id="section-1" class="hero">
@@ -298,6 +298,26 @@
                     <p class="sim-note">計算: 販売価格＝（原価＋欲しい利益＋送料）÷0.8。為替や国ごとの相場は含みません。売れなかった月も、販売委託 基本料はかかります(半年、すべての商品で1件も売れなければ返金保証の対象)。</p>
                 </div>
 
+                <div class="sim tedomo" id="tedomo">
+                    <h3><span class="nw">元が取れる目安と、</span><span class="nw">たくさん売れたときの手元</span></h3>
+                    <p class="sim-help"><span class="nw">卸値・原価・送料と、ページ(商品)の数を入れると、</span><span class="nw">基本料の元が取れる数と、売れたときに手元に残るお金の目安が出ます。</span></p>
+                    <div class="sim-inputs">
+                        <label for="td-price">1個の卸値(販売価格・税別)<span><input id="td-price" type="number" inputmode="numeric" min="0" step="10" value="4125"> 円</span></label>
+                        <label for="td-cost">1個の原価<span><input id="td-cost" type="number" inputmode="numeric" min="0" step="10" value="2000"> 円</span></label>
+                        <label for="td-ship">1個あたりの送料(倉庫まで)<span><input id="td-ship" type="number" inputmode="numeric" min="0" step="10" value="300"> 円</span></label>
+                        <label for="td-pages">ページ(商品)の数<span><select id="td-pages"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select> ページ</span></label>
+                    </div>
+                    <label class="td-slider" for="td-units"><span><span class="nw">1ページあたり、</span><span class="nw">月に売れる数</span>: <strong id="td-units-out">20</strong>個</span><input id="td-units" type="range" min="0" max="100" step="1" value="20"></label>
+                    <div class="sim-result" aria-live="polite">
+                        <div><p class="sim-label">1個の手取り<br><small>卸値×80%−原価−送料</small></p><p class="sim-value"><span id="td-net">1,000</span>円</p></div>
+                        <div><p class="sim-label">毎月の基本料<br><small>ページの数で決まります</small></p><p class="sim-value"><span id="td-fee">20,000</span>円</p></div>
+                        <div><p class="sim-label">元が取れる数<br><small>1ページあたり・1か月</small></p><p class="sim-value">月<span id="td-be">20</span>個</p></div>
+                        <div class="td-hand"><p class="sim-label">手元に残るお金<br><small>基本料を引いたあと</small></p><p class="sim-value"><span id="td-month">0</span>円<small>/月</small></p><p class="td-year">1年で <span id="td-year">0</span>円</p></div>
+                    </div>
+                    <figure class="td-chart"><svg id="td-svg" viewBox="0 0 640 300" role="img" aria-labelledby="td-chart-cap"></svg><figcaption id="td-chart-cap">1ページあたりの月の販売数(横)と、1か月の手元(縦)。線が真ん中の線を越えたところ(●)が、元が取れる数です。</figcaption></figure>
+                    <p class="sim-note">税別の目安です。手数料20%は売れたときだけかかります。為替・国ごとの相場・証明書などの費用は含みません。売上をお約束するものではありません。基本料が始まった月から6か月、すべての商品で1件も売れなければ、6か月分の基本料をお返しします。</p>
+                </div>
+
                 <p class="compare"><span class="nw">展示会1回分</span><span class="nw">（約300万円の目安）で、</span><strong class="nw">1商品の海外営業を約12年間</strong><span class="nw">任せられます。</span></p>
             </div>
         </section>
@@ -361,5 +381,6 @@
     </footer>
 
     <script src="scripts.js?v=20261104" defer></script>
+    <script src="tedomo.js?v=20261213" defer></script>
 </body>
 </html>

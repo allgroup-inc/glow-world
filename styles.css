@@ -698,3 +698,20 @@ h3 { font-size: 1.2rem; line-height: 1.5; color: var(--color-heading); }
 .faq-list summary::after { content: "＋"; position: absolute; right: 16px; top: 50%; transform: translateY(-50%); color: var(--color-red); font-weight: 700; }
 .faq-list details[open] summary::after { content: "−"; }
 .faq-list details p { margin: 0; padding: 0 18px 16px; font-size: 1rem; line-height: 1.85; color: var(--color-text); }
+
+/* 元が取れる目安と、たくさん売れたときの手元(2026-12-13) */
+.tedomo { margin-top: 28px; }
+.tedomo select { font: inherit; font-size: 1.1rem; padding: 8px 10px; border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-surface); color: var(--color-text); }
+.td-slider { display: grid; gap: 8px; font-size: 1rem; font-weight: 500; }
+.td-slider strong { font-family: var(--font-display); font-size: 1.4rem; color: var(--color-red); }
+.td-slider input[type="range"] { width: 100%; accent-color: var(--color-red); }
+.tedomo .sim-label small { font-size: .82rem; }
+.tedomo .sim-value small { font-size: 1rem; margin-left: 2px; }
+.td-hand .sim-value { color: #2E7D4F; }
+.td-hand.minus .sim-value { color: var(--color-red); }
+.td-year { font-size: .95rem; color: var(--color-muted); margin-top: 4px; }
+.td-chart { margin: 4px 0 0; }
+.td-chart svg { width: 100%; height: auto; display: block; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 8px; }
+.td-chart figcaption { font-size: .9rem; color: var(--color-muted); margin-top: 6px; }
+.tedomo .sim-result { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 560px) { .tedomo .sim-result { grid-template-columns: 1fr; } }
